@@ -1,9 +1,12 @@
 export type Node = {
     id: string,
     label: string,
+    x: number,
+    y: number,
     value: number,
     predecessor: Node | null,
-    visited: boolean
+    visited: boolean,
+    icon?: string;
 }
 
 export type Edge = {

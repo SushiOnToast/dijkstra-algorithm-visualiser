@@ -13,6 +13,8 @@ function createTestGraph(
     nodes[id] = {
       id,
       label: id,
+      x: 0,
+      y: 0,
       value: Infinity,
       predecessor: null,
       visited: false,
