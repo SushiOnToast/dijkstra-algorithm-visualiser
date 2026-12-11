@@ -79,6 +79,18 @@
     stroke-width: 4px;
 }
 
+.node-distance {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  fill: #544854;
+
+  paint-order: stroke;
+  stroke: #e9eadc;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
 /* Road states */
 
 .road {
@@ -96,4 +108,199 @@ g[data-state="checking"] .road {
 g[data-state="path"] .road {
     stroke: #c27ba0;
     stroke-width: 16;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#next-step {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 16px;
+  padding: 10px 24px;
+  background: #544854;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#next-step:hover {
+  background: #c27ba0;
+}
+
+#step-label {
+  font-family: "Pixelify Sans", sans-serif;
+  color: #544854;
+  text-align: center;
+}
+
+.ghost {
+  pointer-events: none;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 0.35s ease-in-out;
+}
+
+.ghost-placeholder {
+  fill: #c27ba0;
+  stroke: #544854;
+  stroke-width: 2px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.playback-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.playback-controls button {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 20px;
+  width: 44px;
+  height: 44px;
+  background: #544854;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.playback-controls button:hover:not(:disabled) {
+  background: #c27ba0;
+}
+
+.playback-controls button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#step-label {
+  font-family: "Pixelify Sans", sans-serif;
+  color: #544854;
+  text-align: center;
+  max-width: 600px;
+}
+
+.predecessor-line {
+  stroke: #c27ba0;
+  stroke-width: 2.5px;
+  stroke-dasharray: 5 3;
+  fill: none;
+  pointer-events: none;
+}
+
+.arrowhead {
+  fill: #c27ba0;
+}
+
+.predecessor-arrow {
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.predecessor-line {
+  stroke: #c27ba0;
+  stroke-width: 2.5px;
+  stroke-dasharray: 5 3;
+  fill: none;
+
+  transition:
+    x1 0.35s ease,
+    y1 0.35s ease,
+    x2 0.35s ease,
+    y2 0.35s ease;
+}
+
+.arrowhead {
+  fill: #c27ba0;
+}
+
+.visualisation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 24px;
+  align-items: start;
+}
+
+.queue-panel {
+  background: #544854;
+  color: #f5edf2;
+  padding: 18px;
+  border-radius: 12px;
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+.queue-panel h2 {
+  margin: 0 0 8px;
+}
+
+.queue-description {
+  font-size: 13px;
+  opacity: 0.75;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+#priority-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.queue-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px;
+  background: #3d3341;
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+
+.queue-node-name {
+  font-size: 14px;
+}
+
+.queue-distance {
+  font-size: 13px;
+  color: #c6aab9;
+}
+
+.queue-entry.queue-next {
+  border-color: #f9c031;
+  background: #66543b;
+}
+
+.queue-badge {
+  font-size: 10px;
+  color: #181222;
+  background: #f9c031;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.queue-empty {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+@media (max-width: 750px) {
+  .visualisation {
+    grid-template-columns: 1fr;
+  }
 }

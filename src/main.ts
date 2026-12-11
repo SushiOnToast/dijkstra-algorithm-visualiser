@@ -1,26 +1,87 @@
-import { map } from "./lib/data/map";
-import { renderMap, applyVisualState } from "./lib/visuals/renderer";
+import { map, nodes } from "./lib/data/map";
+
+import { runDijkstraWithSteps } from "./lib/algorithms/dijkstra";
+import { renderMap, applyVisualState, moveGhost } from "./lib/visuals/renderer";
+import { renderPriorityQueue } from "./lib/visuals/queueRenderer";
+
+import { convertGraphState } from "./lib/visuals/stateConverter";
+
+import type { GraphState } from "./lib/algorithms/types";
+
 import "./style.css";
 
-const svg = document.querySelector<SVGSVGElement>("#map");
+const svgElement = document.querySelector("#map");
+const nextButton = document.querySelector("#next-step");
+const stepLabelElement = document.querySelector("#step-label");
+const previousButton = document.querySelector("#previous-step");
+const resetButton = document.querySelector("#reset");
+const queueContainer =
+  document.querySelector<HTMLDivElement>("#priority-queue");
 
-if (!svg) throw new Error("Map SVG element not found");
+if (
+  !(svgElement instanceof SVGSVGElement) ||
+  !(nextButton instanceof HTMLButtonElement) ||
+  !(stepLabelElement instanceof HTMLParagraphElement) ||
+  !(previousButton instanceof HTMLButtonElement) ||
+  !(resetButton instanceof HTMLButtonElement)||
+  !(queueContainer instanceof HTMLDivElement)
+) {
+  throw new Error("Required elements not found");
+}
 
+const svg = svgElement;
+const stepLabel = stepLabelElement;
+
+// Render map
 renderMap(svg, map);
 
-applyVisualState(svg, {
-  nodes: {
-    A: "current",
-    B: "discovered",
-    C: "discovered",
-    D: "unvisited",
-    E: "unvisited",
-    F: "unvisited",
-    G: "unvisited",
-    H: "unvisited",
-    I: "unvisited",
-  },
-  edges: {
-    "edge-0": "checking",
-  },
+// Generate snapshots
+const states: GraphState[] = [];
+
+const path = runDijkstraWithSteps(map, nodes[0], nodes[8], states);
+
+// Convert snapshots
+const visualStates = states.map((state, index) =>
+  convertGraphState(map, state, index === states.length - 1 ? path : []),
+);
+
+// Track current step
+let currentStep = 0;
+
+function displayStep(index: number): void {
+  const graphState = states[index];
+  const visualState = visualStates[index];
+
+  applyVisualState(svg, visualState, graphState, map);
+
+  const ghostNodeId = graphState.currentNode ?? nodes[0].id;
+  moveGhost(svg, map, ghostNodeId);
+
+  stepLabel.textContent = `Step ${index + 1} of ${states.length}`;
+
+  previousButton.disabled = index === 0;
+  nextButton.disabled = index === states.length - 1;
+
+  renderPriorityQueue(queueContainer, graphState.queue, map);
+}
+
+nextButton.addEventListener("click", () => {
+  if (currentStep < states.length - 1) {
+    currentStep++;
+    displayStep(currentStep);
+  }
 });
+
+previousButton.addEventListener("click", () => {
+  if (currentStep > 0) {
+    currentStep--;
+    displayStep(currentStep);
+  }
+});
+
+resetButton.addEventListener("click", () => {
+  currentStep = 0;
+  displayStep(currentStep);
+});
+
+displayStep(currentStep);

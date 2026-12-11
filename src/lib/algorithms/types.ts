@@ -29,6 +29,13 @@ export type NodeState = {
 }
 
 export type GraphState = {
-    nodes: NodeState[];
-    currentNode: string;
-}
+  nodes: NodeState[];
+  currentNode: string | null;
+  currentEdge: string | null;
+  queue: QueueItem[];
+};
+
+export type QueueItem = {
+  id: string;
+  value: number;
+};

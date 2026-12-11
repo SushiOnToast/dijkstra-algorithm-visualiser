@@ -11,8 +11,30 @@
 <body>
   <div id="app">
     <main>
-      <div class="map-container">
-        <svg id="map" viewBox="0 0 850 500" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="visualisation">
+        <div class="map-container">
+          <svg id="map" viewBox="0 0 850 500" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <aside class="queue-panel">
+          <h2>Priority Queue</h2>
+          <p class="queue-description">
+            Discovered nodes waiting to be explored,
+            sorted by distance.
+          </p>
+
+          <div id="priority-queue"></div>
+        </aside>
+      </div>
+
+      <div class="controls">
+        <div class="playback-controls">
+          <button id="reset" title="Reset">↺</button>
+          <button id="previous-step" title="Previous step">←</button>
+          <button id="next-step" title="Next step">→</button>
+        </div>
+
+        <p id="step-label"></p>
       </div>
     </main>
   </div>
