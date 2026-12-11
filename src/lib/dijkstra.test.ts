@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { runDijkstra } from "./dijkstra";
+import { runDijkstra, reconstructPath } from "./dijkstra";
 
 import type { Graph, Node, Edge } from "./types";
 
@@ -95,3 +95,64 @@ test("handles unreachable nodes", () => {
   expect(nodes.C.predecessor).toBe(null);
   expect(nodes.C.visited).toBe(false);
 });
+
+test("reconstructs the path in the correct order", () => {
+  const { graph, nodes } = createTestGraph(
+    ["A", "B", "C", "D"],
+    [
+      ["A", "B", 4],
+      ["B", "C", 3],
+      ["C", "D", 2],
+    ],
+  );
+
+  runDijkstra(graph, nodes.A);
+
+  const path = reconstructPath(nodes.D);
+
+  expect(path).toEqual([nodes.A, nodes.B, nodes.C, nodes.D]);
+});
+
+
+test("reconstructs a path when the destination is the starting node", () => {
+  const { graph, nodes } = createTestGraph(
+    ["A", "B"],
+    [["A", "B", 5]],
+  );
+
+  runDijkstra(graph, nodes.A);
+
+  const path = reconstructPath(nodes.A);
+
+  expect(path).toEqual([nodes.A]);
+});
+
+test("returns an empty path for an unreachable destination", () => {
+  const { graph, nodes } = createTestGraph(
+    ["A", "B", "C"],
+    [["A", "B", 5]],
+  );
+
+  const path = runDijkstra(graph, nodes.A, nodes.C);
+
+  expect(path).toEqual([]);
+});
+
+test("returns the shortest path to the destination", () => {
+  const { graph, nodes } = createTestGraph(
+    ["A", "B", "C", "D"],
+    [
+      ["A", "B", 10],
+      ["A", "C", 2],
+      ["C", "B", 3],
+      ["B", "D", 2],
+      ["C", "D", 10],
+    ],
+  );
+
+  const path = runDijkstra(graph, nodes.A, nodes.D);
+
+  expect(path).toEqual([nodes.A, nodes.C, nodes.B, nodes.D]);
+  expect(nodes.D.value).toBe(7);
+});
+

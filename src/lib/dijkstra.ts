@@ -17,7 +17,24 @@ class PriorityQueue {
   }
 }
 
-export function runDijkstra(graph: Graph, startingNode: Node): Node[] {
+export function reconstructPath(destinationNode: Node): Node[] {
+  let currentNode: Node | null = destinationNode;
+  const nodePath: Node[] = [];
+  while (currentNode.predecessor !== null) {
+    nodePath.unshift(currentNode.predecessor);
+    currentNode = currentNode.predecessor;
+  }
+
+  return nodePath;
+}
+
+// when no destination node is passed, function calculates shortest distance from starting node
+// to every other node, otherwise returns shortest path to destination node
+export function runDijkstra(
+  graph: Graph,
+  startingNode: Node,
+  destinationNode: Node | null = null,
+): Node[] {
   function calcNextValues(node: Node, graph: Graph, queue: PriorityQueue) {
     const nextNodeEdges: Edge[] = graph.edges.filter(
       (edge) => edge.from === node && !edge.to.visited,
@@ -53,7 +70,14 @@ export function runDijkstra(graph: Graph, startingNode: Node): Node[] {
 
     currentNode.visited = true;
 
+    if (currentNode === destinationNode) break;
+
     calcNextValues(currentNode, graph, queue);
+  }
+
+  if (destinationNode !== null) {
+    if (destinationNode.value === Infinity) return [];
+    return reconstructPath(destinationNode);
   }
 
   return graph.nodes;
