@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Micro+5&family=Pixelify+Sans:wght@400..700&display=swap');
+
+.map-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#map {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #e9eadc;
+  border-radius: 16px;
+}
+
+.road {
+  stroke: #ffffff;
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.road-weight {
+  font-family: "Pixelify Sans", sans-serif;;
+  font-size: 12px;
+  fill: #555b50;
+  paint-order: stroke;
+  stroke: #e9eadc;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.node-placeholder {
+  fill: #c6aab9;
+  stroke: #544854;
+  stroke-width: 3;
+}
+
+.node-label {
+  font-family: "Pixelify Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  fill: #36313a;
+}
+
+.location-icon {
+  image-rendering: pixelated;
+}
