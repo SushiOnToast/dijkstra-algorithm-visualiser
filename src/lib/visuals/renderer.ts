@@ -1,6 +1,7 @@
 // renders the graph onto the SVG element
 
 import type { Graph, Node, Edge } from "../algorithms/types";
+import type { VisualState } from "./states";
 
 // namespace
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -19,7 +20,9 @@ function createSvgElement<K extends keyof SVGElementTagNameMap>(
 }
 
 function drawRoad(edge: Edge): SVGGElement {
-  const group = createSvgElement("g", {});
+  const group = createSvgElement("g", {
+    "data-edge-id": edge.id,
+  });
 
   const road = createSvgElement("line", {
     x1: String(edge.from.x),
@@ -49,6 +52,7 @@ function drawRoad(edge: Edge): SVGGElement {
 function drawNode(node: Node): SVGGElement {
   const group = createSvgElement("g", {
     class: `map-node node-${node.id}`,
+    "data-node-id": node.id,
     transform: `translate(${node.x}, ${node.y})`,
   });
 
@@ -99,5 +103,24 @@ export function renderMap(svg: SVGSVGElement, graph: Graph): void {
 
   for (const node of graph.nodes) {
     svg.appendChild(drawNode(node));
+  }
+}
+
+export function applyVisualState(svg: SVGSVGElement, state: VisualState): void {
+  // update nodes
+  for (const [nodeId, nodeState] of Object.entries(state.nodes)) {
+    const node = svg.querySelector(`[data-node-id="${nodeId}"]`);
+    if (node) {
+      node.setAttribute("data-state", nodeState);
+    }
+  }
+
+  // update edges
+  for (const [edgeId, edgeState] of Object.entries(state.edges)) {
+    const edge = svg.querySelector(`[data-edge-id="${edgeId}"]`);
+
+    if (edge) {
+      edge.setAttribute("data-state", edgeState);
+    }
   }
 }
