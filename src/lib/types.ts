@@ -17,3 +17,15 @@ export type Graph = {
     nodes: Node[],
     edges: Edge[]
 }
+
+export type NodeState = {
+    id: string,
+    value: number;
+    predecessor: string | null; // storing string so it doesn't store pointer to actual node
+    visited: boolean;
+}
+
+export type GraphState = {
+    nodes: NodeState[];
+    currentNode: string;
+}

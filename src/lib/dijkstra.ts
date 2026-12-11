@@ -1,4 +1,4 @@
-import type { Node, Edge, Graph } from "./types.ts";
+import type { Node, Edge, Graph, GraphState } from "./types.ts";
 
 class PriorityQueue {
   private items: Node[] = [];
@@ -26,6 +26,19 @@ export function reconstructPath(destinationNode: Node): Node[] {
   }
 
   return nodePath;
+}
+
+// store the current state of the graph for animation snapshots
+export function captureState(graph: Graph, currentNode: Node): GraphState {
+  return {
+    currentNode: currentNode.id,
+    nodes: graph.nodes.map((node) => ({
+      id: node.id,
+      value: node.value,
+      predecessor: node.predecessor?.id ?? null,
+      visited: node.visited,
+    })),
+  };
 }
 
 // when no destination node is passed, function calculates shortest distance from starting node
@@ -59,9 +72,11 @@ export function runDijkstra(
   }
 
   const queue = new PriorityQueue();
+  const states: GraphState[] = [];
 
   startingNode.value = 0;
   queue.enqueue(startingNode);
+  states.push(captureState(graph, startingNode));
 
   while (!queue.isEmpty()) {
     const currentNode = queue.dequeue()!;
@@ -70,9 +85,10 @@ export function runDijkstra(
 
     currentNode.visited = true;
 
-    if (currentNode === destinationNode) break;
-
     calcNextValues(currentNode, graph, queue);
+    states.push(captureState(graph, currentNode));
+
+    if (currentNode === destinationNode) break;
   }
 
   if (destinationNode !== null) {
