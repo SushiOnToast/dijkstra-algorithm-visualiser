@@ -1,6 +1,6 @@
-
 import type { Graph, Node, Edge, GraphState } from "../algorithms/types";
 import type { VisualState } from "./states";
+import ghostImage from "../../assets/ghost.png";
 
 // --------------------------------------------------
 // SVG HELPERS
@@ -150,23 +150,22 @@ function drawPredecessorArrow(node: Node): SVGGElement {
 }
 
 function drawGhost(): SVGGElement {
-  const ghost = createSvgElement("g", {
-    id: "ghost",
-    class: "ghost",
-  });
+    const ghost = createSvgElement("g", {
+        id: "ghost",
+        class: "ghost"
+    });
 
-  const placeholder = createSvgElement("rect", {
-    x: "-10",
-    y: "-40",
-    width: "20",
-    height: "20",
-    rx: "3",
-    class: "ghost-placeholder",
-  });
+    const image = createSvgElement("image", {
+        href: ghostImage,
+        x: "-20",
+        y: "-50",
+        width: "40",
+        height: "40",
+        "image-rendering": "pixelated"
+    });
 
-  ghost.appendChild(placeholder);
-
-  return ghost;
+    ghost.appendChild(image);
+    return ghost;
 }
 
 // --------------------------------------------------
